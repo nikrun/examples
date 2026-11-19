@@ -1,0 +1,42 @@
+schemaVersion: 1
+
+program:
+  name: github-example
+  version: 0.1.0
+  description: "Minimal cross-platform Free Pascal CLI example built with Nikrun in GitHub Actions"
+  license: MIT
+  repository: "https://github.com/nikrun/github-example"
+  entry: src/main.pas
+  output: bin/github-example
+
+  toolchain:
+    fpc: 3.3.1
+
+  build:
+    mode: objfpc
+    longStrings: true
+    cOperators: true
+    modeSwitches:
+      - advancedRecords
+      - typeHelpers
+    unitPaths:
+      - src
+
+  targets:
+    windows:
+      build:
+        defines: [HOST_FAMILY_WINDOWS]
+    unix:
+      build:
+        defines: [HOST_FAMILY_UNIX]
+
+  profiles:
+    debug:
+      build:
+        debugInfo: dwarf3
+        checks: [range, overflow, io]
+    release:
+      build:
+        optimization: 3
+        smartLink: true
+        stripSymbols: true

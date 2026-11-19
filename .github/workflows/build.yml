@@ -1,0 +1,61 @@
+name: Build Matrix
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: build-matrix-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build & Run (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner:
+          - ubuntu-24.04
+          - ubuntu-24.04-arm
+          - macos-15-intel
+          - macos-latest
+          - windows-latest
+          - windows-11-arm
+
+    steps:
+      - name: Checkout Project
+        uses: actions/checkout@v7
+
+      - name: Setup Nikrun CLI
+        uses: nikrun/github-setup-nik@v1
+
+      - name: Cache Nikrun SDKs & Packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.nikrun/sdks
+            ~/.nikrun/cache/pkg
+          key: nikrun-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('nik.yaml') }}
+          restore-keys: |
+            nikrun-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Ensure Free Pascal SDK & Build Release Binary
+        run: |
+          nik sdk install 3.3.1
+          nik build -p release
+
+      - name: Run Compiled Demo CLI
+        shell: pwsh
+        run: |
+          $exe = if ($IsWindows) { '.\bin\github-example.exe' } else { './bin/github-example' }
+          & $exe "GitHub Actions (${{ matrix.runner }})"
+          if ($LASTEXITCODE -ne 0) {
+            throw "Demo CLI exited with code $LASTEXITCODE"
+          }

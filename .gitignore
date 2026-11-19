@@ -1,0 +1,10 @@
+.nik/
+bin/
+*.ppu
+*.o
+*.a
+*.or
+*.res
+*.compiled
+.DS_Store
+Thumbs.db
