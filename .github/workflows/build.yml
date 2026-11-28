@@ -33,4 +33,4 @@ jobs:
           nik build -p release
 
       - name: Run Demo CLI
-        run: ./bin/github-example "GitHub Actions (${{ matrix.runner }})"
+        run: ./.nik/bin/github-example "GitHub Actions (${{ matrix.runner }})"

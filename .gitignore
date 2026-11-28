@@ -1,5 +1,4 @@
 .nik/
-bin/
 *.ppu
 *.o
 *.a

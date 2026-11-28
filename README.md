@@ -20,11 +20,11 @@ This repository shows how to compile and verify a native **Free Pascal & Object 
 ## Local Usage
 
 ```bash
-# Compile optimized release binary into bin/github-example(.exe)
+# Compile optimized release binary into .nik/bin/github-example(.exe)
 nik build -p release
 
 # Run the compiled CLI
-./bin/github-example "Nikrun"
+./.nik/bin/github-example "Nikrun"
 ```
 
 Example output:

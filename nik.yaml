@@ -7,7 +7,6 @@ program:
   license: MIT
   repository: "https://github.com/nikrun/github-example"
   entry: src/main.pas
-  output: bin/github-example
 
   toolchain:
     fpc: 3.3.1
