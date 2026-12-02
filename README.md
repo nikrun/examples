@@ -23,6 +23,7 @@ Every example lives in its own folder with its own `nik.yaml`. Open the folder (
 |---|---|
 | [`hello`](./hello) | Minimal CLI with a unit, unit tests (`nik test`), debug and release profiles |
 | [`roman`](./roman) | Roman numeral converter (`roman 1983` gives MCMLXXXIII, `roman XLII` gives 42, `roman --year`): table-driven tests, edge cases, exit codes |
+| [`snake`](./snake) | Terminal Snake game: game logic separated from the screen and covered by unit tests, interactive, ideal for screen recordings |
 
 ## Usage
 

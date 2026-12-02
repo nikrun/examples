@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        example: [ hello, roman ]
+        example: [ hello, roman, snake ]
         runner:
           - ubuntu-24.04
           - ubuntu-24.04-arm
@@ -28,11 +28,14 @@ jobs:
           - windows-latest
           - windows-11-arm
         include:
-          # Arguments for the smoke run of each example.
+          # Arguments for the smoke run of each example. Interactive examples (snake)
+          # have none and are only tested and built.
           - example: hello
             args: Nikrun
           - example: roman
             args: 1983 XLII --year
+          - example: snake
+            args: ''
 
     defaults:
       run:
@@ -53,6 +56,7 @@ jobs:
         run: nik build -p release
 
       - name: Run
+        if: matrix.args != ''
         run: ./.nik/bin/${{ matrix.example }} ${{ matrix.args }}
 
       - name: Upload binary

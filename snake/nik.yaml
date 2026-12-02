@@ -1,0 +1,29 @@
+schemaVersion: 1
+
+program:
+  name: snake
+  version: 0.1.0
+  description: "Classic Snake for the terminal, with the game logic separated from the screen and unit-tested"
+  license: MIT
+  repository: "https://github.com/nikrun/examples"
+  entry: src/Main.pas
+
+  toolchain:
+    fpc: 3.3.1
+
+  build:
+    mode: objfpc
+    longStrings: true
+    unitPaths:
+      - src
+
+  profiles:
+    debug:
+      build:
+        debugInfo: dwarf3
+        checks: [range, overflow, io]
+    release:
+      build:
+        optimization: 3
+        smartLink: true
+        stripSymbols: true
