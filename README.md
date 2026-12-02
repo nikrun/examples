@@ -13,6 +13,8 @@
 
 > **Small, self-contained Free Pascal & Object Pascal projects that show what Nikrun can do: build, run, test and debug with the `nik` CLI and in VS Code.**
 
+[nikrun.dev](https://nikrun.dev) · [CLI](https://github.com/nikrun/cli) · [SDKs](https://github.com/nikrun/sdk) · [VS Code Extension](https://github.com/nikrun/vscode) · [GitHub Action](https://github.com/nikrun/github-setup-nik) · [Website](https://github.com/nikrun/web) · **[Examples](https://github.com/nikrun/examples)**
+
 ---
 
 Every example lives in its own folder with its own `nik.yaml`. Open the folder (or this repository) in VS Code with the Nikrun extension, or use the `nik` CLI directly.
