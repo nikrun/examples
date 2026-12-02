@@ -13,7 +13,7 @@
 
 > **Small, self-contained Free Pascal & Object Pascal projects that show what Nikrun can do: build, run, test and debug with the `nik` CLI and in VS Code.**
 
-[nikrun.dev](https://nikrun.dev) · [CLI](https://github.com/nikrun/cli) · [SDKs](https://github.com/nikrun/sdk) · [VS Code Extension](https://github.com/nikrun/vscode) · [GitHub Action](https://github.com/nikrun/github-setup-nik) · [Website](https://github.com/nikrun/web) · **[Examples](https://github.com/nikrun/examples)**
+[nikrun.dev](https://nikrun.dev) · [CLI](https://github.com/nikrun/cli) · [SDKs](https://github.com/nikrun/sdk) · [VS Code Extension](https://github.com/nikrun/vscode) · [GitHub Action](https://github.com/nikrun/github-setup) · [Website](https://github.com/nikrun/web) · **[Examples](https://github.com/nikrun/examples)**
 
 ---
 
@@ -46,7 +46,7 @@ Hello, Nikrun! Greetings from Nikrun.
 
 ## Continuous integration
 
-`.github/workflows/examples.yml` tests and builds every example on six GitHub-hosted runners (Linux, macOS and Windows, `x86_64` and `aarch64`) with [`nikrun/github-setup-nik`](https://github.com/nikrun/github-setup-nik). To add an example, create a folder and list it in the workflow's `example` matrix.
+`.github/workflows/examples.yml` tests and builds every example on six GitHub-hosted runners (Linux, macOS and Windows, `x86_64` and `aarch64`) with [`nikrun/github-setup`](https://github.com/nikrun/github-setup). To add an example, create a folder and list it in the workflow's `example` matrix.
 
 ## Layout of an example
 

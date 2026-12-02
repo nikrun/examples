@@ -44,7 +44,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: nikrun/github-setup-nik@v1
+      - uses: nikrun/github-setup@v1
 
       - name: Install Free Pascal toolchain
         run: nik sdk install 3.3.1
