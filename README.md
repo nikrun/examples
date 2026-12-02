@@ -5,26 +5,31 @@
   </picture>
 </p>
 
-# Nikrun GitHub Actions Example
+# Nikrun Examples
 
-[![Build Matrix](https://github.com/nikrun/github-example/actions/workflows/build.yml/badge.svg)](https://github.com/nikrun/github-example/actions/workflows/build.yml)
+[![Examples](https://github.com/nikrun/examples/actions/workflows/examples.yml/badge.svg)](https://github.com/nikrun/examples/actions/workflows/examples.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![Website: nikrun.dev](https://img.shields.io/badge/website-nikrun.dev-0b0e14)](https://nikrun.dev)
 
-> **Minimal cross-platform Free Pascal & Object Pascal CLI starter demonstrating declarative `nik.yaml` matrix builds with [`nikrun/github-setup-nik`](https://github.com/nikrun/github-setup-nik).**
+> **Small, self-contained Free Pascal & Object Pascal projects that show what Nikrun can do: build, run, test and debug with the `nik` CLI and in VS Code.**
 
 ---
 
-This repository shows how to compile and verify a native **Free Pascal & Object Pascal** command-line application across **Linux**, **macOS**, and **Windows** (`x86_64` & `aarch64`) on every push to `main` using the **`nik` CLI** and GitHub Actions.
+Every example lives in its own folder with its own `nik.yaml`. Open the folder (or this repository) in VS Code with the Nikrun extension, or use the `nik` CLI directly.
 
-## Local Usage
+| Example | What it shows |
+|---|---|
+| [`hello`](./hello) | Minimal CLI with a unit, unit tests (`nik test`), debug and release profiles |
+| [`roman`](./roman) | Roman numeral converter (`roman 1983` gives MCMLXXXIII, `roman XLII` gives 42, `roman --year`): table-driven tests, edge cases, exit codes |
+
+## Usage
 
 ```bash
-# Compile optimized release binary into .nik/bin/github-example(.exe)
-nik build -p release
+cd hello
 
-# Run the compiled CLI
-./.nik/bin/github-example "Nikrun"
+nik test                 # run the unit tests
+nik build -p release     # build an optimized binary into .nik/bin/
+./.nik/bin/hello Nikrun  # run it
 ```
 
 Example output:
@@ -36,16 +41,22 @@ Hello, Nikrun! Greetings from Nikrun.
   Profile : release
 ```
 
-## Matrix Workflow (`.github/workflows/build.yml`)
+## Continuous integration
 
-Every push to `main` compiles and runs the native executable across six GitHub-hosted runners:
+`.github/workflows/examples.yml` tests and builds every example on six GitHub-hosted runners (Linux, macOS and Windows, `x86_64` and `aarch64`) with [`nikrun/github-setup-nik`](https://github.com/nikrun/github-setup-nik). To add an example, create a folder and list it in the workflow's `example` matrix.
 
-- `ubuntu-24.04` (`x86_64-linux`) & `ubuntu-24.04-arm` (`aarch64-linux`)
-- `macos-15-intel` (`x86_64-darwin`) & `macos-latest` (`aarch64-darwin`)
-- `windows-latest` (`x86_64-win64`) & `windows-11-arm` (`aarch64-win64`)
+## Layout of an example
+
+```text
+<name>/
+  nik.yaml            # manifest (program:)
+  src/                # program, units and tests
+    <Unit>.pas
+    <Unit>.Test.pas   # tests next to the unit, discovered by nik test
+```
 
 ---
 
 ## License
 
-Released under the [MIT License](./LICENSE) — feel free to fork or copy this template for your own projects.
+Released under the [MIT License](./LICENSE).

@@ -1,0 +1,62 @@
+# Builds, tests and runs every example in this repository with the `nik` CLI
+# on six GitHub-hosted runners (Linux, macOS, Windows; x86_64 and aarch64).
+#
+# To add an example: create a folder with its own nik.yaml and add one entry
+# to `include` below (folder name plus the arguments for the smoke run).
+name: Examples
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  examples:
+    name: ${{ matrix.example }} (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        example: [ hello, roman ]
+        runner:
+          - ubuntu-24.04
+          - ubuntu-24.04-arm
+          - macos-15-intel
+          - macos-latest
+          - windows-latest
+          - windows-11-arm
+        include:
+          # Arguments for the smoke run of each example.
+          - example: hello
+            args: Nikrun
+          - example: roman
+            args: 1983 XLII --year
+
+    defaults:
+      run:
+        working-directory: ${{ matrix.example }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: nikrun/github-setup-nik@v1
+
+      - name: Install Free Pascal toolchain
+        run: nik sdk install 3.3.1
+
+      - name: Test
+        run: nik test
+
+      - name: Build release binary
+        run: nik build -p release
+
+      - name: Run
+        run: ./.nik/bin/${{ matrix.example }} ${{ matrix.args }}
+
+      - name: Upload binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.example }}-${{ matrix.runner }}
+          path: ${{ matrix.example }}/.nik/bin/${{ matrix.example }}*

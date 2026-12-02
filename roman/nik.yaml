@@ -1,0 +1,29 @@
+schemaVersion: 1
+
+program:
+  name: roman
+  version: 0.1.0
+  description: "Converts Arabic numbers to Roman numerals and back, e.g. for copyright years"
+  license: MIT
+  repository: "https://github.com/nikrun/examples"
+  entry: src/Main.pas
+
+  toolchain:
+    fpc: 3.3.1
+
+  build:
+    mode: objfpc
+    longStrings: true
+    unitPaths:
+      - src
+
+  profiles:
+    debug:
+      build:
+        debugInfo: dwarf3
+        checks: [range, overflow, io]
+    release:
+      build:
+        optimization: 3
+        smartLink: true
+        stripSymbols: true

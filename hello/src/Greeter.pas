@@ -13,7 +13,7 @@ type
     HostFamily: string;
     FpcVersion: string;
     BuildProfile: string;
-    class function CreateFor(const ASubject: string): TBuildBanner; static;
+    class function CreateFor(const Name: string): TBuildBanner; static;
     function Render: string;
   end;
 
@@ -22,11 +22,11 @@ implementation
 uses
   SysUtils;
 
-class function TBuildBanner.CreateFor(const ASubject: string): TBuildBanner;
+class function TBuildBanner.CreateFor(const Name: string): TBuildBanner;
 begin
   Result := Default(TBuildBanner);
-  if Trim(ASubject) <> '' then
-    Result.Subject := Trim(ASubject)
+  if Trim(Name) <> '' then
+    Result.Subject := Trim(Name)
   else
     Result.Subject := 'World';
 

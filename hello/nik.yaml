@@ -1,12 +1,12 @@
 schemaVersion: 1
 
 program:
-  name: github-example
+  name: hello
   version: 0.1.0
-  description: "Minimal cross-platform Free Pascal CLI example built with Nikrun in GitHub Actions"
+  description: "Hello-world CLI with unit tests: build, run and test with nik"
   license: MIT
-  repository: "https://github.com/nikrun/github-example"
-  entry: src/main.pas
+  repository: "https://github.com/nikrun/examples"
+  entry: src/Main.pas
 
   toolchain:
     fpc: 3.3.1

@@ -1,4 +1,4 @@
-program github_example;
+program hello;
 
 {$mode objfpc}{$H+}
 
