@@ -21,14 +21,30 @@ Every example lives in its own folder with its own `nik.yaml`. Open the folder (
 
 | Example | What it shows |
 |---|---|
-| [`hello`](./hello) | Minimal CLI with a unit, unit tests (`nik test`), debug and release profiles |
-| [`roman`](./roman) | Roman numeral converter (`roman 1983` gives MCMLXXXIII, `roman XLII` gives 42, `roman --year`): table-driven tests, edge cases, exit codes |
-| [`snake`](./snake) | Terminal Snake game: game logic separated from the screen and covered by unit tests, interactive, ideal for screen recordings |
+| [`hello`](./hello) | Minimal CLI with a unit, unit tests and debug and release profiles |
+| [`roman`](./roman) | Roman numeral converter: table-driven tests, edge cases, exit codes |
+| [`snake`](./snake) | Terminal Snake game with unit-tested game logic, ideal for screen recordings |
 
-## Usage
+## Quick start
+
+`nik run` accepts a GitHub URL, so there is nothing to clone or install besides `nik`:
 
 ```bash
-cd hello
+nik run https://github.com/nikrun/examples/tree/main/snake
+nik run https://github.com/nikrun/examples/tree/main/roman
+nik run https://github.com/nikrun/examples/tree/main/hello
+```
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./media/snake-dark.gif">
+  <img alt="Playing Snake in the terminal, started with nik run" src="./media/snake-light.gif" width="720">
+</picture>
+
+## Clone, test and build
+
+```bash
+git clone https://github.com/nikrun/examples
+cd examples/hello
 
 nik test                 # run the unit tests
 nik build -p release     # build an optimized binary into .nik/bin/
@@ -43,7 +59,6 @@ Hello, Nikrun! Greetings from Nikrun.
   Compiler: Free Pascal 3.3.1
   Profile : release
 ```
-
 ## Continuous integration
 
 `.github/workflows/examples.yml` tests and builds every example on six GitHub-hosted runners (Linux, macOS and Windows, `x86_64` and `aarch64`) with [`nikrun/github-setup`](https://github.com/nikrun/github-setup). To add an example, create a folder and list it in the workflow's `example` matrix.
