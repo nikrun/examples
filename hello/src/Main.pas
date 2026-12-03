@@ -3,7 +3,7 @@ program hello;
 {$mode objfpc}{$H+}
 
 uses
-  SysUtils, greeter;
+  SysUtils, Greeter;
 
 var
   Subject: string;

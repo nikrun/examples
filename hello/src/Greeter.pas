@@ -1,4 +1,4 @@
-unit greeter;
+unit Greeter;
 
 {$mode objfpc}{$H+}
 {$modeswitch advancedrecords}
