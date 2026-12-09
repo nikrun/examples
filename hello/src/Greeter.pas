@@ -13,7 +13,12 @@ type
     HostFamily: string;
     FpcVersion: string;
     BuildProfile: string;
+    { Creates a build banner with target, compiler, and profile metadata.
+      - Falls back to `'World'` when `Name` is blank.
+      - Reflects the active `nik.yaml` **profile** (`debug` or `release`). }
     class function CreateFor(const Name: string): TBuildBanner; static;
+    { Formats the banner as a multi-line greeting ready for `WriteLn`.
+      Includes **target**, **compiler**, and active **profile**. }
     function Render: string;
   end;
 
