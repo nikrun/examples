@@ -24,6 +24,9 @@ Every example lives in its own folder with its own `nik.yaml`. Open the folder (
 | [`hello`](./hello) | Minimal CLI with a unit, unit tests and debug and release profiles |
 | [`roman`](./roman) | Roman numeral converter: table-driven tests, edge cases, exit codes |
 | [`snake`](./snake) | Terminal Snake game with unit-tested game logic, ideal for screen recordings |
+| [`mormot-httpserver`](./mormot-httpserver) | Lean mORMot 2 HTTP & JSON API server (`THttpAsyncServer`) integrated via Git URL in `nik.yaml` |
+| [`mormot-resthttpserver`](./mormot-resthttpserver) | mORMot 2 in-memory ORM & interface-based SOA server (`TRestServerFullMemory` + `TRestHttpServer`) |
+| [`mormot-miniwebapp`](./mormot-miniwebapp) | Self-contained Kanban mini web app (embedded HTML/CSS/JS SPA + mORMot 2 JSON API) |
 
 ## Quick start
 
@@ -33,6 +36,11 @@ Every example lives in its own folder with its own `nik.yaml`. Open the folder (
 nik run https://github.com/nikrun/examples/tree/main/snake
 nik run https://github.com/nikrun/examples/tree/main/roman
 nik run https://github.com/nikrun/examples/tree/main/hello
+
+# mORMot 2 web server examples (listen on http://localhost:8080 by default)
+nik run https://github.com/nikrun/examples/tree/main/mormot-httpserver
+nik run https://github.com/nikrun/examples/tree/main/mormot-resthttpserver
+nik run https://github.com/nikrun/examples/tree/main/mormot-miniwebapp
 ```
 
 <picture>
@@ -68,6 +76,7 @@ Hello, Nikrun! Greetings from Nikrun.
 ```text
 <name>/
   nik.yaml            # manifest (program:)
+  nik.lock            # pinned lockfile for Git dependencies (when present)
   src/                # program, units and tests
     <Unit>.pas
     <Unit>.Test.pas   # tests next to the unit, discovered by nik test

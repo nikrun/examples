@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        example: [ hello, roman, snake ]
+        example: [ hello, roman, snake, mormot-httpserver, mormot-resthttpserver, mormot-miniwebapp ]
         runner:
           - ubuntu-24.04
           - ubuntu-24.04-arm
@@ -36,6 +36,12 @@ jobs:
             args: 1983 XLII --year
           - example: snake
             args: ''
+          - example: mormot-httpserver
+            args: --help
+          - example: mormot-resthttpserver
+            args: --help
+          - example: mormot-miniwebapp
+            args: --help
 
     defaults:
       run:

@@ -1,0 +1,45 @@
+schemaVersion: 1
+
+program:
+  name: mormot-resthttpserver
+  version: 0.1.0
+  description: "mORMot 2 RESTful ORM and interface-based SOA server with in-memory storage and HTTP tests"
+  license: MIT
+  repository: "https://github.com/nikrun/examples"
+  entry: src/Main.pas
+
+  toolchain:
+    fpc: 3.3.1
+
+  build:
+    mode: objfpc
+    longStrings: true
+    unitPaths:
+      - src
+
+  dependencies:
+    mormot2:
+      url: https://github.com/synopse/mORMot2
+      branch: master
+      unitPaths:
+        - src/core
+        - src/lib
+        - src/crypt
+        - src/net
+        - src/db
+        - src/orm
+        - src/soa
+        - src/rest
+      includePaths:
+        - src
+
+  profiles:
+    debug:
+      build:
+        debugInfo: dwarf3
+        checks: [range, overflow, io]
+    release:
+      build:
+        optimization: 3
+        smartLink: true
+        stripSymbols: true
